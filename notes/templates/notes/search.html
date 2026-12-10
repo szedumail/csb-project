@@ -1,0 +1,17 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>Search my notes</h1>
+<form method="get">
+  <input name="q" value="{{ q }}" size="50" placeholder="Search by title">
+  <button type="submit">Search</button>
+</form>
+{% if q %}
+  <p>{{ results|length }} result(s) for <code>{{ q }}</code></p>
+  <table>
+    <tr><th>id</th><th>title</th><th>body</th></tr>
+    {% for r in results %}
+      <tr><td>{{ r.id }}</td><td>{{ r.title }}</td><td>{{ r.body }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}

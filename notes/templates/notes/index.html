@@ -1,0 +1,10 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>My notes</h1>
+{% for note in notes %}
+  <div class="note"><a href="{% url 'note_detail' note.id %}"><b>{{ note.title }}</b></a>
+  <small>({{ note.created|date:"Y-m-d H:i" }})</small></div>
+{% empty %}
+  <p>You have no notes yet. <a href="{% url 'create_note' %}">Write one</a>.</p>
+{% endfor %}
+{% endblock %}

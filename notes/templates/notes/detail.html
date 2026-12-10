@@ -1,0 +1,7 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<p><small>Note #{{ note.id }} &middot; owner: <b>{{ note.owner.username }}</b> &middot; {{ note.created|date:"Y-m-d H:i" }}</small></p>
+<div class="note">{{ note.body|linebreaks }}</div>
+<p><a href="{% url 'index' %}">&larr; Back to my notes</a></p>
+{% endblock %}

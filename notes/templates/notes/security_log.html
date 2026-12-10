@@ -1,0 +1,11 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>Security event log</h1>
+<p>Last 100 entries of the security log file.</p>
+{% if lines %}
+<pre>{% for line in lines %}{{ line }}
+{% endfor %}</pre>
+{% else %}
+<p class="error">No security events have been recorded.</p>
+{% endif %}
+{% endblock %}
